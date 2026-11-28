@@ -15,9 +15,10 @@ type HeaderProps = {
   subtitle?: string;
   icon?: IconName;
   iconColor?: string;
+  onClose?: () => void;
 };
 
-export function ModalHeader({ title, subtitle, icon, iconColor = "bg-brand-50 text-brand-600" }: HeaderProps) {
+export function ModalHeader({ title, subtitle, icon, iconColor = "bg-brand-50 text-brand-600", onClose }: HeaderProps) {
   return (
     <div className="flex items-start gap-3.5 border-b border-line px-6 py-5">
       {icon && (
@@ -29,7 +30,7 @@ export function ModalHeader({ title, subtitle, icon, iconColor = "bg-brand-50 te
         <h2 className="font-display text-xl font-semibold">{title}</h2>
         {subtitle && <p className="mt-1 text-[13px] text-slate-500">{subtitle}</p>}
       </div>
-      <button type="button" aria-label="Close" className="icon-btn">
+      <button type="button" aria-label="Close" onClick={onClose} className="icon-btn">
         <Icon name="x" />
       </button>
     </div>
