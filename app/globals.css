@@ -1,2 +1,117 @@
+
 @import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+@theme {
+  --color-brand-50: #fbe7ef;
+  --color-brand-100: #f7d6e3;
+  --color-brand-200: #f0b9cf;
+  --color-brand-300: #efa9c4;
+  --color-brand-400: #e88ab0;
+  --color-brand-500: #e07aa3;
+  --color-brand-600: #b83a6e;
+  --color-brand-700: #8e2c55;
+  --color-brand-900: #2a1420;
+
+  --color-mist-50: #f3f8fd;
+  --color-mist-100: #eaf2fb;
+  --color-mist-200: #dce7f3;
+  --color-mist-300: #d6e6f7;
+  --color-mist-400: #9ec3ea;
+  --color-mist-500: #6a9fd8;
+  --color-mist-600: #5a6b85;
+  --color-mist-700: #2f5f93;
+  --color-mist-800: #3a4a63;
+
+  --color-slate-50: #f8f5f2;
+  --color-slate-100: #f3efeb;
+  --color-slate-200: #e3ddd7;
+  --color-slate-300: #d6d0ca;
+  --color-slate-400: #a3a7b5;
+  --color-slate-500: #6b7084;
+  --color-slate-600: #5b6074;
+  --color-slate-700: #3a3f52;
+  --color-slate-800: #2b2f42;
+  --color-slate-900: #1f2333;
+
+  --color-sage-50: #e7f3ec;
+  --color-sage-100: #dceee3;
+  --color-sage-300: #8cc3a5;
+  --color-sage-500: #4fa37a;
+  --color-sage-700: #2a6248;
+
+  --color-sand-50: #f8eedd;
+  --color-sand-100: #f3e3cf;
+  --color-sand-500: #e39a3b;
+  --color-sand-700: #8a5414;
+
+  --color-lilac-100: #ece8f8;
+  --color-lilac-400: #9183d6;
+  --color-lilac-700: #5a4aa8;
+
+  --color-clay-50: #fcedee;
+  --color-clay-200: #f2cbd0;
+  --color-clay-300: #e7a3a8;
+  --color-clay-500: #d0646b;
+  --color-clay-700: #a93a44;
+
+  --color-canvas: #fcfaf8;
+  --color-line: #ece7e2;
+  --color-ink: #1f2333;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .page {
+    @apply mx-auto flex w-full max-w-7xl flex-col gap-7 px-10 py-9;
+  }
+  .page-title {
+    @apply font-display text-[30px] leading-tight font-semibold tracking-tight;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .card-hover {
+    @apply transition hover:border-slate-300;
+  }
+  .btn {
+    @apply inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-brand-400 text-brand-900 hover:bg-brand-500;
+  }
+  .btn-secondary {
+    @apply border border-slate-200 bg-white text-ink hover:bg-slate-50;
+  }
+  .btn-danger {
+    @apply bg-clay-700 text-white hover:bg-clay-500;
+  }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-ink;
+  }
+  .input {
+    @apply h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-[15px] font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-50;
+  }
+  .label {
+    @apply flex flex-col gap-1.5 text-[13px] font-semibold text-slate-700;
+  }
+  .segment {
+    @apply flex gap-0.5 rounded-lg bg-slate-100 p-[3px];
+  }
+  .segment-item {
+    @apply h-8 cursor-pointer rounded-md px-3 text-[13px] font-medium text-slate-600 transition;
+  }
+  .segment-active {
+    @apply bg-white font-semibold text-ink shadow-sm;
+  }
+}
 

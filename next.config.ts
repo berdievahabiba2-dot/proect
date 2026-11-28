@@ -1,15 +1,18 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+  skipTrailingSlashRedirect: true,
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/:path*/",
+        destination: "http://localhost:3000/api/v1/:path*/",
       },
-    },
+      {
+        source: "/api/v1/:path*",
+        destination: "http://localhost:3000/api/v1/:path*",
+      },
+    ];
   },
 };
 
